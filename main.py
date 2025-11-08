@@ -39,6 +39,10 @@ def main():
         pygame.display.flip()
         updatable.update(delta_time)
         for aste in asteroids:
+            for single_shot in shots:
+                if aste.check_collisions(single_shot):
+                    log_event("asteroid_shot")
+                    aste.split()
             if aste.check_collisions(player):
                 log_event("player_hit")
                 print("Game Over!")
